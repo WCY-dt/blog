@@ -1,6 +1,33 @@
 /* The artwork keeps its complete square. Type, image and reading controls share edges. */
-.cover-art { display:block; min-width:0; aspect-ratio:1; }
+.cover-art {
+  display:block;
+  position:relative;
+  min-width:0;
+  aspect-ratio:1;
+  overflow:hidden;
+  background-color:var(--cover-color, var(--primary-light-color));
+}
 .cover-art img { display:block; width:100%; height:100%; aspect-ratio:1; object-fit:contain; border:0; border-radius:0; background:transparent; }
+.cover-art > img:not([src]) { visibility:hidden; }
+.js-covers .cover-art > img:not([data-cover-state='loaded']) { opacity:0; }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .cover-art > .cover-fade[data-cover-state='loaded'] { transition:opacity .2s ease-out; }
+  /* Skip offscreen cards in long archives and leave idle gallery slots static. */
+  .cover-art:has(> img[loading='lazy'][src]) { content-visibility:auto; }
+  .js-covers .cover-art:has(> img[src]:not([data-cover-state]))::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(110deg, transparent 22%, rgba(255,255,255,.42) 50%, transparent 78%);
+    transform:translateX(-100%);
+    animation:cover-sweep 1.8s .18s ease-in-out 8;
+  }
+}
+@keyframes cover-sweep {
+  75%, 100% { transform:translateX(100%); }
+}
 
 .home-feature--illustrated.pagination__item-wrapper { display:grid; grid-template-columns:minmax(0,1fr) 44%; grid-template-rows:auto 1fr auto auto 76px; column-gap:32px; min-height:0; padding:0; }
 .home-feature--illustrated .feature-meta { grid-column:1; grid-row:1; padding-top:22px; flex-wrap:wrap; gap:8px 14px; }

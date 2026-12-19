@@ -39,8 +39,7 @@
     clone.removeAttribute('id')
     clone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'))
     clone.querySelectorAll('img').forEach(img => {
-      img.removeAttribute('src')
-      img.loading = 'lazy'
+      unloadImage(img)
       img.draggable = false
     })
     return clone
@@ -91,6 +90,8 @@
     imageStates.get(img)?.cancel()
     imageStates.delete(img)
     img.removeAttribute('src')
+    delete img.dataset.coverState
+    img.classList.remove('cover-fade')
     img.loading = 'lazy'
   }
 

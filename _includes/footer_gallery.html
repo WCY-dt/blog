@@ -9,7 +9,7 @@
       {% if gallery_row == row %}
       {% assign gallery_post = item.post %}
       <div class='home-gallery-work'>
-        <span class='cover-art home-gallery-art'>
+        <span class='cover-art home-gallery-art'{% if gallery_post.cover_color %} style='--cover-color:{{ gallery_post.cover_color }}'{% endif %}>
           <img data-gallery-src='{{ gallery_post.cover_image | relative_url | escape }}' alt='{{ gallery_post.series | default: gallery_post.title | escape }}封面' width='1254' height='1254' loading='lazy' decoding='async' fetchpriority='low'>
           <noscript><img src='{{ gallery_post.cover_image | relative_url | escape }}' alt='{{ gallery_post.series | default: gallery_post.title | escape }}封面' width='1254' height='1254' loading='lazy' decoding='async' fetchpriority='low'></noscript>
         </span>

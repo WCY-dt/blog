@@ -193,6 +193,20 @@ layout: compress
         const savedTheme = localStorage.getItem('blog-theme');
         if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
       } catch (e) { /* Storage can be unavailable in private browsing. */ }
+
+      /* Register before parsing images so cache hits and gallery clones share one handler. */
+      const settleCover = ({ target, type }) => {
+        if (target.matches?.('.cover-art > img[src]')) {
+          target.dataset.coverState = type === 'load' ? 'loaded' : 'error';
+        }
+      };
+      document.addEventListener('load', settleCover, true);
+      document.addEventListener('error', settleCover, true);
+      /* Fast loads skip the fade as well as the delayed sweep. */
+      document.addEventListener('animationstart', ({ target, animationName }) => {
+        if (animationName === 'cover-sweep') target.querySelector('img[src]')?.classList.add('cover-fade');
+      });
+      document.documentElement.classList.add('js-covers');
     </script>
 
   </head>
