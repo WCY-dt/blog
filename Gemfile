@@ -2,6 +2,9 @@ source 'https://gems.ruby-china.com/'
 
 ruby '>= 3.4.5'
 
+# Liquid 4.0.4 requires bigdecimal, which is no longer a default gem in Ruby 3.4.
+gem 'bigdecimal'
+
 gem 'logger', '~> 1.7'
 
 gem 'jekyll', '~> 4.4', '>= 4.4.1'
