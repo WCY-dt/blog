@@ -40,6 +40,9 @@ module FeedContent
       convert_math
       convert_results
       convert_runners
+      @document.css('figure.ui-pair').each do |pair|
+        pair.replace(original_link(pair, '在原文查看改进前后的对比'))
+      end
       convert_frames
       convert_mermaid
       convert_trees

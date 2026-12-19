@@ -1,0 +1,20 @@
+{% unless ui_pairs_loaded %}
+<link rel="stylesheet" href="{{ '/assets/post/ui-pairs/pairs.css' | relative_url }}">
+<script type="module" src="{{ '/assets/post/ui-pairs/index.js' | relative_url }}"></script>
+{% assign ui_pairs_loaded = true %}
+{% endunless %}
+<figure class="ui-pair" data-example="{{ include.id | escape }}">
+  <div class="before">
+    <div class="pair-label"><b>改进前</b> {{ include.before | escape }}</div>
+    <div class="stage"></div>
+  </div>
+  <div class="after">
+    <div class="pair-label"><b>改进后</b> {{ include.after | escape }}</div>
+    <div class="stage"></div>
+  </div>
+  {% if include.guide %}
+    <figcaption hidden><label><input type="checkbox"> {{ include.guide | escape }}</label></figcaption>
+  {% elsif include.try %}
+    <figcaption hidden>{{ include.try | escape }}</figcaption>
+  {% endif %}
+</figure>
