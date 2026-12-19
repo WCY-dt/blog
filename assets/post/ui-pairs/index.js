@@ -24,6 +24,33 @@ for (const pair of document.querySelectorAll('.ui-pair')) {
   pair.querySelector('.before b').insertAdjacentHTML('afterbegin', icon('close', 15))
   pair.querySelector('.after b').insertAdjacentHTML('afterbegin', icon('check', 15))
   reset()
+  if (render === layout.workspace) {
+    // The two viewports show the same folder, including filters and sort order.
+    pair.addEventListener('change', event => {
+      const type = event.target.value
+      for (const select of pair.querySelectorAll('select')) select.value = type
+      for (const entry of pair.querySelectorAll('.entry')) {
+        entry.hidden = !!type && entry.querySelector('.file-mark').textContent !== type
+      }
+    })
+    pair.addEventListener('click', event => {
+      if (!event.target.closest('.tools button')) return
+      for (const drive of pair.querySelectorAll('.drive')) {
+        const ascending = drive.classList.toggle('ascending')
+        drive.querySelector('button').setAttribute('aria-label', ascending ? '按修改时间降序排列' : '按修改时间升序排列')
+        const rows = drive.querySelector('.entries')
+        rows.replaceChildren(...Array.from(rows.children).reverse())
+      }
+    })
+  }
+  if (render === hierarchy.numbers) {
+    // Keep the choice identical so only the numbering differs.
+    pair.addEventListener('change', event => {
+      for (const input of pair.querySelectorAll('input[type=radio]')) {
+        if (input.value === event.target.value) input.checked = true
+      }
+    })
+  }
   if (!caption) continue
   caption.hidden = false
   if (caption.querySelector('input') || render === interactive.links) continue
